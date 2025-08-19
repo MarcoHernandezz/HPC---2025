@@ -30,7 +30,7 @@ typedef struct {
 } DatosHilo;
 
 // Funcion que ejecuta cada hilo: calcula parte del producto A * B
-void* multiplicar_parcial(void* arg) {
+void* multiplicar(void* arg) {
     DatosHilo* datos = (DatosHilo*)arg;
 
     for (int i = datos->fila_inicio; i < datos->fila_fin; i++) {
@@ -134,7 +134,7 @@ int main() {
         datos[i].fila_inicio = fila_actual;
         datos[i].fila_fin = fila_actual + filas_por_hilo + (i < resto ? 1 : 0);
 
-        pthread_create(&hilos[i], NULL, multiplicar_parcial, &datos[i]);
+        pthread_create(&hilos[i], NULL, multiplicar, &datos[i]);
         fila_actual = datos[i].fila_fin;
     }
 
@@ -172,3 +172,4 @@ int main() {
 
     return 0;
 }
+
